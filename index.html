@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07130f" />
+  <meta name="description" content="A joyful, funny birthday surprise for Nethuuuu." />
+  <title>Happy Birthday, Nethuuuu!</title>
+  <style>
+    :root {
+      --bg: #07130f; --panel: #10251c; --green: #39e58c;
+      --lime: #c8ff63; --gold: #f7c95b; --ktm: #ff6b1a; --cream: #f5f4e9;
+      --muted: #a7b8ad; --line: rgba(255,255,255,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--cream); background: var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse at 50% -10%, rgba(57,229,140,.19), transparent 48%),
+                  linear-gradient(180deg, #07130f 0%, #091811 55%, #07130f 100%);
+    }
+    button { font: inherit; cursor: pointer; }
+    .topbar {
+      display:flex; justify-content:space-between; align-items:center; gap:12px;
+      padding: 18px clamp(18px,5vw,70px); border-bottom:1px solid var(--line);
+      letter-spacing:.12em; text-transform:uppercase; font-size:.72rem; color:var(--muted);
+    }
+    .brand { color:var(--lime); font-weight:900; letter-spacing:.16em; }
+    .live { display:flex; align-items:center; gap:8px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#ff5d5d; box-shadow:0 0 12px #ff5d5d; }
+    .hero {
+      min-height: min(850px, 92vh); display:grid; place-items:center; text-align:center;
+      position:relative; padding:70px 20px 90px; isolation:isolate; overflow:hidden;
+    }
+    .stadium {
+      position:absolute; inset:0; z-index:-2; opacity:.72;
+      background:
+        radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.17), transparent 27%),
+        repeating-linear-gradient(90deg, transparent 0 8%, rgba(255,255,255,.025) 8.2% 8.5%),
+        linear-gradient(180deg, transparent 30%, rgba(24,112,64,.20) 70%, rgba(10,45,28,.8));
+    }
+    .stadium::before, .stadium::after {
+      content:""; position:absolute; top:5%; width:34%; height:38px; filter:blur(13px);
+      background:rgba(245,255,250,.9); opacity:.55;
+    }
+    .stadium::before { left:-4%; transform:rotate(15deg); }
+    .stadium::after { right:-4%; transform:rotate(-15deg); }
+    .pitch-lines {
+      position:absolute; left:5%; right:5%; bottom:-25%; height:62%;
+      border:2px solid rgba(200,255,99,.16); border-radius:50% 50% 0 0;
+      transform:perspective(500px) rotateX(48deg);
+    }
+    .pitch-lines::before { content:""; position:absolute; left:50%; top:0; bottom:0; border-left:2px solid rgba(200,255,99,.16); }
+    .pitch-lines::after { content:""; position:absolute; width:25%; aspect-ratio:1; border:2px solid rgba(200,255,99,.16); border-radius:50%; left:37.5%; top:28%; }
+    .hero-content { max-width:900px; }
+    .eyebrow { color:var(--lime); font-size:.75rem; letter-spacing:.28em; text-transform:uppercase; font-weight:800; }
+    h1 { font-size:clamp(3.7rem,12vw,9rem); line-height:.88; margin:24px 0 20px; letter-spacing:-.085em; font-weight:1000; }
+    h1 span { display:block; color:var(--lime); text-shadow:0 0 55px rgba(200,255,99,.2); }
+    .hero-copy { color:#d0ded4; font-size:clamp(1rem,2vw,1.2rem); max-width:580px; margin:0 auto 32px; line-height:1.7; }
+    .primary, .secondary {
+      border:0; border-radius:999px; padding:15px 23px; font-weight:900;
+      transition:transform .2s, box-shadow .2s; letter-spacing:.02em;
+    }
+    .primary { background:var(--lime); color:#102016; box-shadow:0 8px 32px rgba(200,255,99,.18); }
+    .primary:hover, .secondary:hover { transform:translateY(-3px); box-shadow:0 12px 35px rgba(200,255,99,.2); }
+    .secondary { color:var(--cream); background:rgba(255,255,255,.07); border:1px solid var(--line); }
+    .scroll-note { margin-top:55px; color:var(--muted); font-size:.7rem; letter-spacing:.2em; text-transform:uppercase; }
+    section { padding:85px clamp(18px,7vw,100px); }
+    .section-kicker { color:var(--lime); text-transform:uppercase; letter-spacing:.2em; font-size:.72rem; font-weight:900; }
+    h2 { font-size:clamp(2rem,5vw,4.2rem); letter-spacing:-.06em; line-height:1; margin:14px 0 18px; }
+    .intro { color:var(--muted); max-width:620px; line-height:1.7; }
+    .score-wrap { display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; max-width:850px; margin:42px auto 0; }
+    .team { background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025)); border:1px solid var(--line); border-radius:22px; padding:25px 16px; text-align:center; }
+    .team .emoji { font-size:2.5rem; }
+    .team strong { display:block; margin-top:12px; font-size:clamp(1rem,3vw,1.5rem); }
+    .score { font-size:clamp(2.8rem,8vw,5.5rem); font-weight:1000; color:var(--gold); letter-spacing:-.08em; white-space:nowrap; }
+    .score small { font-size:.7rem; display:block; text-align:center; color:var(--muted); letter-spacing:.15em; }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
+    .stat { border:1px solid var(--line); background:rgba(255,255,255,.035); padding:20px; border-radius:16px; }
+    .stat b { display:block; color:var(--lime); font-size:1.7rem; }
+    .stat span { color:var(--muted); font-size:.82rem; }
+    .player-section { background:linear-gradient(180deg,rgba(16,37,28,.25),rgba(16,37,28,.72)); }
+    .player-card { max-width:850px; margin:35px auto 0; padding:14px; border-radius:28px; background:linear-gradient(135deg,#d9ff8a,#278d58 48%,#112a20); color:#102016; transform:rotate(-1deg); box-shadow:0 30px 90px rgba(0,0,0,.35); }
+    .player-inner { background:linear-gradient(145deg,#183c2a,#071b12); color:var(--cream); border-radius:19px; padding:clamp(18px,4vw,35px); display:grid; grid-template-columns: minmax(0, .9fr) 1.1fr; gap:28px; align-items:center; }
+    .photo-frame { position:relative; aspect-ratio:4/5; border-radius:15px; overflow:hidden; background:linear-gradient(145deg,#315e3e,#0b1d14); border:1px solid rgba(255,255,255,.18); display:grid; place-items:center; }
+    .photo-frame img { width:100%; height:100%; object-fit:cover; display:none; }
+    .photo-placeholder { text-align:center; padding:20px; color:#c5d8ca; }
+    .photo-placeholder .big { font-size:4rem; display:block; }
+    .upload { display:inline-block; margin-top:13px; border:1px solid rgba(255,255,255,.25); padding:10px 13px; border-radius:30px; font-size:.75rem; font-weight:800; cursor:pointer; }
+    .upload input { display:none; }
+    .card-label { color:var(--lime); font-size:.68rem; letter-spacing:.22em; font-weight:900; }
+    .player-name { font-size:clamp(2.4rem,7vw,5rem); line-height:.9; letter-spacing:-.07em; margin:12px 0; overflow-wrap:anywhere; }
+    .position { color:var(--gold); font-weight:900; letter-spacing:.1em; font-size:.8rem; }
+    .rating { display:flex; align-items:baseline; gap:7px; margin:25px 0 15px; }
+    .rating strong { font-size:3.6rem; color:var(--lime); letter-spacing:-.08em; }
+    .rating span { color:var(--muted); font-size:.8rem; }
+    .traits { display:flex; flex-wrap:wrap; gap:7px; }
+    .traits span { padding:7px 10px; border-radius:30px; background:rgba(255,255,255,.08); color:#d9e6dc; font-size:.7rem; }
+    .adventure-strip {
+      max-width:850px; margin:28px auto 0; padding:22px 24px; border-radius:18px;
+      border:1px solid rgba(255,107,26,.35);
+      background:linear-gradient(110deg,rgba(255,107,26,.14),rgba(255,255,255,.025) 65%);
+      display:flex; align-items:center; gap:16px;
+    }
+    .adventure-strip .bike-mark { font-size:2.6rem; }
+    .adventure-strip strong { color:#ff914d; }
+    .adventure-strip p { margin:5px 0 0; color:var(--muted); line-height:1.55; font-size:.9rem; }
+    .surprise-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; margin-top:35px; }
+    .surprise {
+      min-height:190px; text-align:left; padding:23px; border:1px solid var(--line);
+      background:linear-gradient(145deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+      border-radius:20px; color:var(--cream); position:relative; overflow:hidden;
+    }
+    .surprise:hover { border-color:rgba(200,255,99,.5); transform:translateY(-3px); }
+    .surprise .s-emoji { font-size:2rem; display:block; margin-bottom:20px; }
+    .surprise strong { display:block; font-size:1.05rem; margin-bottom:7px; }
+    .surprise small { color:var(--muted); line-height:1.5; }
+    .surprise .reveal { display:none; color:var(--lime); font-weight:700; line-height:1.5; }
+    .surprise.open .hint { display:none; } .surprise.open .reveal { display:block; }
+    .message { text-align:center; background:radial-gradient(ellipse at center,rgba(57,229,140,.12),transparent 60%); }
+    .letter { max-width:700px; margin:30px auto 0; padding:clamp(24px,5vw,45px); border:1px solid var(--line); border-radius:25px; background:rgba(255,255,255,.045); text-align:left; line-height:1.85; color:#d5e2d8; }
+    .letter strong { color:var(--lime); }
+    .footer { text-align:center; padding:35px 20px 55px; color:var(--muted); font-size:.8rem; border-top:1px solid var(--line); }
+    .footer b { color:var(--lime); }
+    .confetti { position:fixed; top:-20px; z-index:20; pointer-events:none; animation:fall linear forwards; font-size:20px; }
+    @keyframes fall { to { transform:translateY(110vh) rotate(720deg); opacity:.2; } }
+    .toast { position:fixed; left:50%; bottom:25px; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:30; background:var(--lime); color:#102016; padding:13px 18px; border-radius:30px; font-weight:900; transition:.3s; text-align:center; width:max-content; max-width:90vw; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+
+    .loader { position:fixed; inset:0; z-index:100; display:grid; place-content:center; justify-items:center; gap:15px; background:#06110c; transition:opacity .6s, visibility .6s; }
+    .loader.done { opacity:0; visibility:hidden; pointer-events:none; }
+    .loader-ball { font-size:4rem; animation:ballSpin .8s linear infinite; filter:drop-shadow(0 0 18px rgba(200,255,99,.45)); }
+    .loader-title { color:var(--lime); font-weight:1000; letter-spacing:.2em; font-size:.9rem; }
+    .loader p { color:var(--muted); font-size:.85rem; }
+    .loader-track { width:min(260px,70vw); height:5px; border-radius:20px; overflow:hidden; background:#1d3829; }
+    .loader-track span { display:block; height:100%; width:100%; background:var(--lime); transform-origin:left; animation:loadBar 1.5s ease forwards; }
+    @keyframes ballSpin { to { transform:rotate(360deg); } }
+    @keyframes loadBar { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+    .music-toggle { position:fixed; z-index:40; right:16px; bottom:16px; border:1px solid rgba(200,255,99,.35); border-radius:30px; padding:11px 14px; color:var(--lime); background:rgba(7,19,15,.9); font-size:.68rem; font-weight:900; letter-spacing:.04em; box-shadow:0 8px 25px #0006; }
+    .music-toggle.playing { color:#102016; background:var(--lime); }
+    .ride-panel { max-width:850px; margin:25px auto 0; padding:22px; border:1px solid rgba(255,107,26,.35); border-radius:20px; background:linear-gradient(110deg,rgba(255,107,26,.12),rgba(255,255,255,.025)); overflow:hidden; text-align:left; }
+    .ride-heading { display:flex; gap:12px; align-items:center; }
+    .ride-heading span { font-size:2.3rem; }
+    .ride-heading strong,.ride-heading small { display:block; }
+    .ride-heading strong { color:#ff914d; }
+    .ride-heading small { color:var(--muted); margin-top:4px; }
+    .ride-road { position:relative; height:65px; margin:18px 0 8px; border-radius:10px; background:#202522; border-top:3px solid #59625c; border-bottom:3px solid #59625c; overflow:hidden; }
+    .road-dash { position:absolute; left:0; right:0; top:30px; border-top:3px dashed #f2d46c; }
+    .ride-bike { position:absolute; left:4%; top:4px; font-size:2.8rem; filter:drop-shadow(0 4px 3px #0008); }
+    .ride-bike.go { animation:rideAcross 3.5s ease-in-out forwards; }
+    @keyframes rideAcross { 0% { left:4%; transform:scaleX(1); } 48% { left:75%; transform:scaleX(1); } 55% { left:75%; transform:scaleX(-1); } 100% { left:4%; transform:scaleX(-1); } }
+    .ride-panel p { color:#d4e0d6; min-height:24px; line-height:1.5; }
+    @media(max-width:650px) {
+      .music-toggle { bottom:10px; right:10px; }
+    @media(max-width:650px) {
+      .hero { min-height:760px; }
+      .score-wrap { gap:8px; }
+      .team { padding:17px 7px; }
+      .stats { grid-template-columns:1fr; }
+      .player-inner { grid-template-columns:1fr; }
+      .photo-frame { max-height:390px; }
+      .surprise-grid { grid-template-columns:1fr; }
+      .adventure-strip { align-items:flex-start; padding:18px; }
+      .surprise { min-height:150px; }
+      section { padding-top:65px; padding-bottom:65px; }
+    }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader" aria-label="Loading birthday match">
+    <div class="loader-ball">⚽</div>
+    <div class="loader-title">BIRTHDAY CHAOS LOADING...</div>
+    <div class="loader-track"><span></span></div>
+    <p>Getting the good vibes ready for Nethuuuu</p>
+  </div>
+  <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">♫ PLAY MATCHDAY MUSIC</button>
+  <nav class="topbar">
+    <div class="brand">★ Nethuuuu Day</div>
+    <div class="live"><span class="dot"></span> Good-vibes broadcast</div>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="stadium"></div><div class="pitch-lines"></div>
+    <div class="hero-content">
+      <div class="eyebrow">A little birthday chaos for one very loved human</div>
+      <h1>HEY, <span>NETHUUUU!</span></h1>
+      <p class="hero-copy">Today is all about the guy who brings the energy, makes people smile and somehow keeps looking suspiciously young. No big crowd required — just good people, good laughs and a little birthday madness.</p>
+      <button class="primary" id="kickoff">🎉 LET THE NONSENSE BEGIN</button>
+      <div class="scroll-note">Scroll down • Your birthday surprises are waiting ↓</div>
+    </div>
+  </header>
+
+  <main>
+    <section id="scoreboard">
+      <div class="section-kicker">01 / Very unofficial birthday statistics</div>
+      <h2>The numbers are<br>looking suspiciously good.</h2>
+      <p class="intro">A highly scientific report prepared by people who are definitely not qualified to measure this much good energy.</p>
+      <div class="score-wrap">
+        <div class="team"><div class="emoji">🎂</div><strong>Good Vibes</strong></div>
+        <div class="score">∞ <small>VS</small> 0</div>
+        <div class="team"><div class="emoji">🐐</div><strong>Nethuuuu</strong></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>100%</b><span>Enthusiasm levels</span></div>
+        <div class="stat"><b>0</b><span>Bad-vibe tolerance</span></div>
+        <div class="stat"><b>∞</b><span>People who love his energy</span></div>
+      </div>
+    </section>
+
+    <section class="player-section" id="player">
+      <div class="section-kicker">02 / The birthday boy</div>
+      <h2>Meet today's<br>main character.</h2>
+      <p class="intro">Officially young-looking, permanently enthusiastic and apparently on first-name terms with everyone. A rare edition, honestly.</p>
+      <div class="player-card">
+        <div class="player-inner">
+          <div class="photo-frame">
+            <img id="playerPhoto" src="nethuuuu-player.jpg" alt="Nethuuuu's player portrait" style="display:block">
+
+          </div>
+          <div>
+            <div class="card-label">LIMITED EDITION • BIRTHDAY XI</div>
+            <div class="player-name">NETHUUUU</div>
+            <div class="position">ROLE: GOOD-VIBE DISTRIBUTOR • PROFESSIONAL YOUNGSTER</div>
+            <div class="rating"><strong>99</strong><span>/ 99<br>OVERALL<br>NO DEBATE.</span></div>
+            <div class="traits"><span>⚡ Enthusiastic</span><span>😂 Certified fun</span><span>💚 Loved by everyone</span><span>🧢 Forever young-looking</span><span>🌿 Quiet-place enthusiast</span><span>🏍️ Weekend travel mode</span><span>📍 Vellore</span><span>🏙️ Bengaluru for 3–4 years</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="adventure-strip">
+        <div class="bike-mark">🏍️</div>
+        <div><strong>THE OCCASIONAL OPEN-ROAD ESCAPE</strong>
+          <p>Vellore-born, Bengaluru-based for a good few years now. The KTM is a handy travel companion — especially when the plan involves a peaceful place, a nice view and absolutely no unnecessary crowd. Helmet on, worries off. 🏍️</p>
+        </div>
+      </div>
+      <div class="ride-panel">
+        <div class="ride-heading"><span>🏍️</span><div><strong>THE OCCASIONAL ESCAPE PLAN</strong><small>One ride • one quiet spot • zero crowd drama</small></div></div>
+        <div class="ride-road"><span class="road-dash"></span><span class="ride-bike" id="rideBike">🏍️</span></div>
+        <p id="rideText">A little ride, a peaceful view and no crowd. Sounds like a plan.</p>
+        <button class="secondary" id="startRide" type="button">🏍️ START THE LITTLE ESCAPE</button>
+      </div>
+    </section>
+
+
+    <section id="surprises">
+      <div class="section-kicker">03 / A few truths about you</div>
+      <h2>Tap a card.<br>We have receipts. 😂</h2>
+      <p class="intro">A few observations from the unofficial Nethuuuu appreciation committee.</p>
+      <div class="surprise-grid">
+        <button class="surprise" type="button">
+          <span class="s-emoji">🧢</span><strong>Age? What age?</strong>
+          <small class="hint">Tap to see the offence...</small>
+          <span class="reveal">Still looking like someone who gets asked for a student ID. Please share the skincare secret. 😂</span>
+        </button>
+        <button class="surprise" type="button">
+          <span class="s-emoji">🎤</span><strong>Breaking news</strong>
+          <small class="hint">Tap for the headline...</small>
+          <span class="reveal">“Local man brings enthusiasm wherever he goes. Friends confirm: boring is simply not in his vocabulary.”</span>
+        </button>
+        <button class="surprise" type="button">
+          <span class="s-emoji">💚</span><strong>Why everyone likes you</strong>
+          <small class="hint">Tap to claim your award...</small>
+          <span class="reveal">That easy smile, joyful energy and the way you make people feel included. Keep being that person. 💚</span>
+        </button>
+        <button class="surprise" type="button">
+          <span class="s-emoji">🏍️</span><strong>Travel mode</strong>
+          <small class="hint">Tap to see your next mission...</small>
+          <span class="reveal">May the bike take you to beautiful roads, quiet corners, good views and excellent chai. Ride safe, speedster. 🧡</span>
+        </button>
+        <button class="surprise" type="button">
+          <span class="s-emoji">🏙️</span><strong>Bengaluru veteran</strong>
+          <small class="hint">Tap to check the player's journey...</small>
+          <span class="reveal">Three to four years in Bengaluru? At this point, you are not new here. You probably have your own unofficial city guide status. 😂</span>
+        </button>
+        <button class="surprise" type="button">
+          <span class="s-emoji">🌿</span><strong>Perfect day, according to you</strong>
+          <small class="hint">Tap to reveal the ideal plan...</small>
+          <span class="reveal">A peaceful place, a beautiful view, your favourite people (in small numbers 😌), good food and absolutely no crowd. Heaven, basically.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="message" id="final-whistle">
+      <div class="section-kicker">04 / One last birthday note</div>
+      <h2>A little note<br>for you.</h2>
+      <button class="primary" id="revealMessage">OPEN YOUR FINAL MESSAGE ✨</button>
+      <div class="letter" id="letter" hidden>
+        <p>Happiest birthday, <strong>Nethuuuu! 🥳</strong></p>
+        <p>Hope your day is full of laughter, good food, ridiculous jokes, lovely people and the kind of surprises that make you grin like that. Keep that enthusiastic, joyful energy — it is one of your best things.</p>
+        <p>You have this lovely way of making people feel happy just by being around. You are enthusiastic, full of life, and somehow still look like you have discovered the fountain of youth. Never lose that spark. And may you always find time for peaceful escapes, good roads and beautiful views.</p>
+        <p>Wishing you a year full of new experiences, big laughs, good health, meaningful friendships and many more reasons to smile. Keep being your fun, slightly crazy, much-loved self. And please continue avoiding crowded places like it is an Olympic sport. 😂</p>
+        <p><strong>Have the best one. You deserve it!</strong></p>
+        <p style="text-align:right;color:#a7b8ad">— Someone who thinks you deserve a very happy year ahead 💚</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Made with <b>💚</b>, a little chaos and a lot of birthday energy.<br>BIRTHDAY STATUS: STILL YOUNG. STILL JOYFUL. STILL EVERYONE’S FAVOURITE.</footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+    function celebrate(count = 55) {
+      const bits = ['⚽','✨','🎉','💚','⭐','🏆'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'confetti';
+        el.textContent = bits[Math.floor(Math.random() * bits.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (2.4 + Math.random() * 3.2) + 's';
+        el.style.animationDelay = (Math.random() * .7) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 6500);
+      }
+    }
+
+    // Stadium intro: short animated warm-up, then reveal the page.
+    window.addEventListener('load', () => {
+      setTimeout(() => document.getElementById('loader').classList.add('done'), 1650);
+    });
+
+    document.getElementById('kickoff').addEventListener('click', () => {
+      celebrate(85);
+      document.getElementById('scoreboard').scrollIntoView({behavior:'smooth'});
+      showToast('Birthday chaos officially activated! 🎉');
+    });
+    document.querySelectorAll('.surprise').forEach(card => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('open');
+        if (card.classList.contains('open')) showToast('Surprise unlocked! 🎉');
+      });
+    });
+    document.getElementById('revealMessage').addEventListener('click', (event) => {
+      const letter = document.getElementById('letter');
+      letter.hidden = !letter.hidden;
+      event.currentTarget.textContent = letter.hidden ? 'OPEN YOUR FINAL MESSAGE ✨' : 'HIDE MESSAGE';
+      if (!letter.hidden) { celebrate(100); letter.scrollIntoView({behavior:'smooth', block:'center'}); }
+    });
+    document.querySelector('h1').addEventListener('click', () => {
+      celebrate(35); showToast('NETHUUUUUUUU! The good-vibes department has arrived! 🎉');
+    });
+
+    // KTM ride animation and destination reveal.
+    document.getElementById('startRide').addEventListener('click', () => {
+      const bike = document.getElementById('rideBike');
+      bike.classList.remove('go'); void bike.offsetWidth; bike.classList.add('go');
+      document.getElementById('rideText').textContent = 'Off we go... a quiet road, a lovely view and a chai stop. The perfect little escape. Ride safe, Nethuuuu! 🧡';
+      showToast('Peaceful escape mode activated! 🏍️');
+      setTimeout(() => bike.classList.remove('go'), 3600);
+    });
+
+    // Original little matchday melody, generated locally; no external audio file.
+    let audioContext = null, musicTimer = null, musicStep = 0;
+    const musicToggle = document.getElementById('musicToggle');
+    const melody = [523.25,659.25,783.99,659.25,587.33,698.46,880,698.46,523.25,659.25,783.99,1046.5];
+    function playNote() {
+      if (!audioContext) return;
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = melody[musicStep % melody.length];
+      gain.gain.setValueAtTime(0.0001, audioContext.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.055, audioContext.currentTime + .025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioContext.currentTime + .22);
+      osc.connect(gain); gain.connect(audioContext.destination);
+      osc.start(); osc.stop(audioContext.currentTime + .24);
+      musicStep++;
+    }
+    async function startMusic() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx || musicTimer) return false;
+      try {
+        audioContext = audioContext || new AudioCtx();
+        await audioContext.resume();
+        if (audioContext.state !== 'running') return false;
+        playNote();
+        musicTimer = setInterval(playNote, 260);
+        musicToggle.textContent = '♫ PAUSE MUSIC';
+        musicToggle.classList.add('playing');
+        musicToggle.setAttribute('aria-pressed','true');
+        return true;
+      } catch (error) {
+        return false;
+      }
+    }
+    // Try to begin automatically. Most browsers require a first tap before audible autoplay.
+    window.addEventListener('load', async () => {
+      const started = await startMusic();
+      if (!started) {
+        musicToggle.textContent = '♫ TAP FOR MUSIC';
+        const unlockMusic = async (event) => {
+          if (event && event.target && event.target.closest && event.target.closest('#musicToggle')) return;
+          const ok = await startMusic();
+          if (ok) {
+            document.removeEventListener('pointerdown', unlockMusic);
+            document.removeEventListener('keydown', unlockMusic);
+          }
+        };
+        document.addEventListener('pointerdown', unlockMusic, {once:false});
+        document.addEventListener('keydown', unlockMusic, {once:false});
+      }
+    });
+    musicToggle.addEventListener('click', async () => {
+      if (musicTimer) {
+        clearInterval(musicTimer); musicTimer = null;
+        if (audioContext && audioContext.state === 'running') await audioContext.suspend();
+        musicToggle.textContent = '♫ PLAY MUSIC';
+        musicToggle.classList.remove('playing');
+        musicToggle.setAttribute('aria-pressed','false');
+      } else {
+        await startMusic();
+      }
+    });
+  </script>
+</body>
+</html>
